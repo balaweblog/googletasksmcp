@@ -1,0 +1,199 @@
+openapi: 3.1.0
+info:
+  title: Google Tasks MCP Server
+  description: MCP server for Google Tasks integration
+  version: 0.1.0
+paths:
+  /initialize:
+    post:
+      summary: Initialize
+      description: MCP initialize endpoint
+      operationId: initialize_initialize_post
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /health:
+    get:
+      summary: Health
+      description: Health check endpoint.
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /gettoken:
+    get:
+      summary: Get Token
+      description: Get OAuth token using authorization code.
+      operationId: get_token_gettoken_get
+      parameters:
+      - name: code
+        in: query
+        required: true
+        schema:
+          type: string
+          title: Code
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /token-status:
+    get:
+      summary: Token Status
+      description: Get current token status.
+      operationId: token_status_token_status_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /clear-session:
+    post:
+      summary: Clear Session
+      description: Clear the current token session.
+      operationId: clear_session_clear_session_post
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+  /createtask:
+    post:
+      summary: Create Task
+      description: Create a new task.
+      operationId: create_task_createtask_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskPayload'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /updatetask:
+    patch:
+      summary: Update Task
+      description: Update an existing task.
+      operationId: update_task_updatetask_patch
+      parameters:
+      - name: taskId
+        in: query
+        required: true
+        schema:
+          type: string
+          title: Taskid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskPayload'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /deletetask:
+    delete:
+      summary: Delete Task
+      description: Delete a task.
+      operationId: delete_task_deletetask_delete
+      parameters:
+      - name: taskId
+        in: query
+        required: true
+        schema:
+          type: string
+          title: Taskid
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    TaskPayload:
+      properties:
+        title:
+          type: string
+          title: Title
+        notes:
+          type: string
+          title: Notes
+          default: ''
+        due:
+          type: string
+          title: Due
+      type: object
+      required:
+      - title
+      title: TaskPayload
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError

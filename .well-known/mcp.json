@@ -1,0 +1,9 @@
+schema_version: '1.0'
+name: Google Tasks MCP Server
+description: MCP server for Google Tasks integration
+version: 0.1.0
+servers:
+- url: http://127.0.0.1:8085
+openapi:
+  url: http://127.0.0.1:8085/openapi.yaml
+contact: null
